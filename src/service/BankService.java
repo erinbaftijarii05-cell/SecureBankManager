@@ -10,6 +10,23 @@ public class BankService {
 
     private  final AccountDAO accountDAO = new AccountDAO();
 
+    // Opens a new account (name can't be empty)
+    public Account openAccount(String name, Account.AccountType type, BigDecimal startBalance) throws SQLException {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Name can't be empty");
+        }
+
+        // Creates a new account, but only if a name was entered
+        Account account = new Account(0, name.trim(), type, startBalance);
+        accountDAO.save(account);
+        return account;
+    }
+
+    // Gets all accounts
+    public java.util.List<Account> getAllAccounts() throws SQLException {
+        return accountDAO.findAll();
+    }
+
 
     // Adds money to an account
     public Account deposit(int id, BigDecimal amount) throws SQLException {
