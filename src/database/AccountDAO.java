@@ -1,6 +1,8 @@
 package database;
 
+
 import model.Account;
+import java.math.*;
 import java.sql.*;
 import java.util.*;
 
@@ -47,4 +49,39 @@ public class AccountDAO {
         }
         return accounts;
     }
+
+    // Gets one account by its ID, or null if it doesn't exist
+    public Account findById(int id) throws SQLException {
+        String sql = "SELECT * FROM accounts WHERE account_id = ?";   // only the row with this id
+
+        try (Connection connection = DataBaseConnection.getConnection();
+             PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+            stmt.setInt(1, id);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                return new Account(
+                        rs.getInt("account_id"),
+                        rs.getString("owner_name"),
+                        Account.AccountType.valueOf(rs.getString("account_type")),
+                        rs.getBigDecimal("balance"));
+            }
+        }
+        return null;
+    }
+
+    // Changes the balance of the picked account
+    public void updateBalance(int id, java.math.BigDecimal newBalance) throws SQLException {
+        String sql = "UPDATE accounts SET balance = ? WHERE account_id = ?";
+
+        try (Connection connection = DataBaseConnection.getConnection();
+             PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+            stmt.setBigDecimal(1, newBalance);   // 1st ? = new balance
+            stmt.setInt(2, id);
+            stmt.executeUpdate();
+        }
+    }
+
 }
