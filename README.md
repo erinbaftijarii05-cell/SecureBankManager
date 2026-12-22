@@ -22,7 +22,7 @@ accounts, and deposit or withdraw money. Everything is saved in a MySQL database
 - You can't withdraw more than you have
 - The account has to exist
 
-## Other things
+## ## Security
 - Uses PreparedStatement to stop SQL injection
 - Uses BigDecimal for money so amounts are exact
 - Database password isn't in the code, it's set in environment variables
@@ -36,4 +36,3 @@ Java, MySQL, JDBC, IntelliJ
 3. In Run > Edit Configurations, add DB_USER=root;DB_PASSWORD=yourpassword
 4. Run Main.java
 
-The transactions table in setup.sql is for a history feature I'm adding next.
