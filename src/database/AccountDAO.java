@@ -50,7 +50,7 @@ public class AccountDAO {
         return accounts;
     }
 
-    // Gets one account by its ID, or null if it doesn't exist
+    // Gets one account by its ID, or null if it does not  exist
     public Account findById(int id) throws SQLException {
         String sql = "SELECT * FROM accounts WHERE account_id = ?";   // only the row with this id
 
@@ -78,7 +78,7 @@ public class AccountDAO {
         try (Connection connection = DataBaseConnection.getConnection();
              PreparedStatement stmt = connection.prepareStatement(sql)) {
 
-            stmt.setBigDecimal(1, newBalance);   // 1st ? = new balance
+            stmt.setBigDecimal(1, newBalance);
             stmt.setInt(2, id);
             stmt.executeUpdate();
         }
