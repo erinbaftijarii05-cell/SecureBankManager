@@ -22,7 +22,7 @@ accounts, and deposit or withdraw money. Everything is saved in a MySQL database
 - You can't withdraw more than you have
 - The account has to exist
 
-## ## Security
+## Security
 - Uses PreparedStatement to stop SQL injection
 - Uses BigDecimal for money so amounts are exact
 - Database password isn't in the code, it's set in environment variables
@@ -31,8 +31,34 @@ accounts, and deposit or withdraw money. Everything is saved in a MySQL database
 Java, MySQL, JDBC, IntelliJ
 
 ## How to run
-1. Install MySQL and run setup.sql to make the database
-2. Open the project in IntelliJ and add lib/mysql-connector-j-26.7.0.jar as a library
-3. In Run > Edit Configurations, add DB_USER=root;DB_PASSWORD=yourpassword
-4. Run Main.java
 
+### 1. Get the project
+1. Install IntelliJ IDEA Community (free) from https://www.jetbrains.com/idea/download/
+2. On this GitHub page, click Code > Download ZIP, then unzip it.
+3. In IntelliJ, go to File > Open and pick the SecureBankManager folder.
+4. If IntelliJ asks for a JDK, let it download one (21 or newer).
+
+### 2. Install MySQL
+Download MySQL 8.0 from https://dev.mysql.com/downloads/installer/ and install it.
+It will ask you to make a root password. Write it down.
+
+### 3. Create the database
+1. Open MySQL 8.0 Command Line Client from the Start menu.
+2. Type your root password and press Enter.
+3. Type this (use your own path to setup.sql) and press Enter:
+   source C:/path/to/SecureBankManager/setup.sql
+
+### 4. Add the MySQL driver
+In IntelliJ, open the lib folder, right-click mysql-connector-j-26.7.0.jar,
+click Add as Library, then OK.
+
+### 5. Add your MySQL login
+1. Open Main.java and click Run once. It will fail, that's expected.
+2. Click the dropdown next to the green Run button and pick Edit Configurations.
+3. Click Main, then in Environment variables type:
+   DB_USER=root;DB_PASSWORD=yourpassword
+   (use your own root password)
+4. Click Apply, then OK.
+
+### 6. Run it
+Click Run again. The menu opens with Open, View, Deposit, Withdraw and Exit.
