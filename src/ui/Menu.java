@@ -5,10 +5,31 @@ import service.BankService;
 import javax.swing.*;
 import java.math.BigDecimal;
 
+
 // Popups for the bank app
 public class Menu {
 
     private final BankService bank = new BankService();
+
+    // Main menu: shows the buttons until the user clicks Exit
+    public void start() {
+        String[] options = {"Open", "View", "Deposit", "Withdraw", "Exit"};
+        while (true) {
+            int choice = JOptionPane.showOptionDialog(null, "What would you like to do?", "SecureBankManager",
+                    JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, options[0]);
+            try {
+                if (choice == 0) openAccount();          // Open
+                else if (choice == 1) viewAccounts();    // View
+                else if (choice == 2) deposit();         // Deposit
+                else if (choice == 3) withdraw();        // Withdraw
+                else return;                             // Exit
+            } catch (IllegalArgumentException e) {
+                JOptionPane.showMessageDialog(null, e.getMessage());               // a rule was broken
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());   // something else went wrong
+            }
+        }
+    }
 
     // asks for an account number, returns null if they press cancel
     private Integer askId() {
@@ -70,6 +91,15 @@ public class Menu {
         JOptionPane.showMessageDialog(null, "Deposited €" + amount + ". New balance: €" + a.getBalance());  // show new balance
     }
 
+    // Withdraw button: takes money out of an account
+    private void withdraw() throws Exception {
+        Integer id = askId();
+        if (id == null) return;
+        BigDecimal amount = askAmount("Amount to withdraw:");
+        if (amount == null) return;
+        Account a = bank.withdraw(id, amount);
+        JOptionPane.showMessageDialog(null, "Withdrew €" + amount + ". New balance: €" + a.getBalance());
+    }
 
 
 }
