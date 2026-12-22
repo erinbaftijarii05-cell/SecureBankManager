@@ -15,6 +15,9 @@ public class BankService {
         if (name == null || name.trim().isEmpty()) {
             throw new IllegalArgumentException("Name can't be empty");
         }
+        if (startBalance.compareTo(BigDecimal.ZERO) < 0) {             // can't start below 0
+            throw new IllegalArgumentException("Starting balance can't be negative");
+        }
 
         // Creates a new account, but only if a name was entered
         Account account = new Account(0, name.trim(), type, startBalance);
@@ -36,6 +39,9 @@ public class BankService {
         }
 
         Account account = accountDAO.findById(id);
+        if (account == null) {                                         // account must exist
+            throw new IllegalArgumentException("Account #" + id + " doesn't exist");
+        }
         BigDecimal  newBalance = account.getBalance().add(amount);
         accountDAO.updateBalance(id , newBalance);
         account.setBalance(newBalance);
@@ -51,6 +57,9 @@ public class BankService {
         }
 
         Account account = accountDAO.findById(id);                           //picks the account
+        if (account == null) {                                         // account must exist
+            throw new IllegalArgumentException("Account #" + id + " doesn't exist");
+        }
         BigDecimal newBalance = account.getBalance().subtract(amount);
 
         if (newBalance.compareTo(BigDecimal.ZERO) < 0) {
